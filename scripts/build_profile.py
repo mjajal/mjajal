@@ -386,7 +386,7 @@ def build_contrib3d(days: dict[str, int], today: dt.date) -> str:
     # markers on the skyline: the days of the current streak, the busiest day, today
     longest, current, previous = streaks(days, today)
     streak_end = today if days.get(today.isoformat(), 0) else today - one
-    streak_days = {streak_end - one * back for back in range(current)} if current >= 3 else set()
+    streak_days = {streak_end - one * back for back in range(current)}
     peak_index = max(range(len(cells)), key=lambda i: (cells[i][1], i)) if max(counts) else -1
 
     def beacon(x: float, y: float, base: str) -> str:
@@ -470,8 +470,8 @@ def build_contrib3d(days: dict[str, int], today: dt.date) -> str:
     busiest = max(counts)
     active = sum(1 for count in counts if count)
     stats = []
-    if current >= 3:
-        stats.append((f"{current} days", "CURRENT STREAK"))
+    if current:
+        stats.append((f"{current} {'day' if current == 1 else 'days'}", "CURRENT STREAK"))
         if previous >= 5:
             stats.append((f"{previous} days", "PREVIOUS\nLONGEST STREAK"))
     elif longest >= 5:
